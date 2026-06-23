@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FetchFlux AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="chatbox">
+      <div class="header">
+        <img src="{{ url_for('static', filename='icons/logo.png') }}" class="icon" alt="Bot"/>
+        <h1>FetchFlux AI</h1>
+      </div>
+
+      <div class="url-box">
+        <input id="urlInput" type="text" placeholder="Paste your link here"/>
+        <button onclick="sendURL()">
+          <img src="{{ url_for('static', filename='icons/clip.png') }}" alt="Paste" class="icon-btn"/>
+        </button>
+      </div>
+
+      <div id="urlStatus" class="status">🔗 Awaiting URL...</div>
+
+      <div id="chatArea" class="chat-area"></div>
+
+      <div class="input-box">
+        <input id="textInput" type="text" placeholder="Type your message..." autocomplete="off"/>
+        <button id="sendBtn" class="hidden">
+          <img src="{{ url_for('static', filename='icons/send.png') }}" alt="Send" class="icon-btn"/>
+        </button>
+        <button id="micBtn">
+          <img src="{{ url_for('static', filename='icons/mic.png') }}" alt="Mic" class="icon-btn"/>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const copyIcon     = "{{ url_for('static', filename='icons/copy.png') }}";
+    const tickIcon     = "{{ url_for('static', filename='icons/tick.png') }}";
+    const translateIcon= "{{ url_for('static', filename='icons/translate.png') }}";
+  </script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
